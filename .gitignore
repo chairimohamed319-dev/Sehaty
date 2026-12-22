@@ -1,0 +1,13 @@
+node_modules/
+backend/node_modules/
+
+.env
+.env.*
+!.env.example
+
+.DS_Store
+*.log
+
+android/.gradle/
+android/local.properties
+android/**/build/
