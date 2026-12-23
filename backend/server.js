@@ -3,6 +3,7 @@ require("dotenv").config();
 
 const express = require("express");
 const helmet = require("helmet");
+const cors = require("cors");
 const rateLimit = require("express-rate-limit");
 const path = require("path");
 
@@ -20,6 +21,26 @@ app.use(helmet({
 }));
 
 app.disable("x-powered-by");
+
+const allowedOrigins = new Set([
+    "https://localhost",
+    "capacitor://localhost",
+    "http://localhost",
+    "https://sehaty-kp2z.onrender.com"
+]);
+
+app.use(cors({
+    origin(origin, callback) {
+        if (!origin || allowedOrigins.has(origin)) {
+            return callback(null, true);
+        }
+
+        return callback(null, false);
+    },
+    methods: ["GET", "POST", "OPTIONS"],
+    allowedHeaders: ["Content-Type"],
+    optionsSuccessStatus: 204
+}));
 
 app.use(express.json({ limit: "10kb" }));
 
