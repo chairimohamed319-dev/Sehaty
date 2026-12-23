@@ -1,4 +1,4 @@
-import { fetchProduct } from "./api.js";
+import { fetchProduct, API_BASE_URL } from "./api.js";
 import { evaluateOffline } from "./evaluation.js";
 import { startScanner, stopScanner } from "./scanner.js";
 import { STORAGE } from "./storage.js";
@@ -247,7 +247,7 @@ function renderAddProduct(barcode) {
 }
 
 async function evaluateWithAI(ingredients) {
-    const response = await fetch("/api/evaluate", {
+    const response = await fetch(`${API_BASE_URL}/api/evaluate`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ingredients })

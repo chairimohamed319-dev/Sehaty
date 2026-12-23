@@ -2,6 +2,8 @@
 const OPEN_FOOD_FACTS_API =
     "https://world.openfoodfacts.org/api/v0/product";
 
+export const API_BASE_URL = "https://sehaty-kp2z.onrender.com";
+
 export async function fetchProduct(barcode) {
     if (!/^\d{8,14}$/.test(barcode)) {
         throw new Error("invalid_barcode");

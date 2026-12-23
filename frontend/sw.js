@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "sehaty-v2";
+const CACHE_NAME = "sehaty-v3";
 
 const APP_FILES = [
     "./",
